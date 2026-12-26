@@ -78,8 +78,8 @@ class IdTable
       }
 
     /**
-     * Returns the declaration associated with the identifier name
-     * (type String).  Returns null if the identifier is not found.
+     * Returns the declaration associated with the identifier
+     * name.  Returns null if the identifier is not found.
      * Searches enclosing scopes if necessary.
      */
     operator fun get(idStr : String) : Declaration?

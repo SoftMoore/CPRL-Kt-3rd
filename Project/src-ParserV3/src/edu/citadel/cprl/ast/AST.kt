@@ -17,7 +17,7 @@ import java.io.PrintWriter
 abstract class AST
   {
     /**
-     * Returns a new value for a label number.  This method should
+     * Returns a new value for a label.  This method should
      * be called once for each label before code generation.
      */
     protected fun newLabel() : String
