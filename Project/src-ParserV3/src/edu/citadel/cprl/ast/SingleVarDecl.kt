@@ -167,7 +167,7 @@ class SingleVarDecl(identifier : Token, varType : Type,
                   {
                     // need to add padding only for strings
                     // initializer must be a constant value with string type
-                    val constValue = initializers[j] as ConstValue
+                    val constValue = fieldInitializer as ConstValue
                     assert(matchTypes(fieldDecl.type, constValue))
                     if (fieldDecl.type.size > constValue.size)
                       {
