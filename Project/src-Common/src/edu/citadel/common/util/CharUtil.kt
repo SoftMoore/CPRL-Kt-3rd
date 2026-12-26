@@ -29,7 +29,7 @@ object CharUtil
     fun isBinaryDigit(ch : Char) : Boolean = ch == '0' || ch == '1'
 
     /**
-     * Returns true only if the specified character is a hex digit
+     * Returns true only if the specified character is a hex digit.
      * `'0'..'9' + 'A'..'F' + 'a'..'f'`
      */
     fun isHexDigit(ch : Char) : Boolean
