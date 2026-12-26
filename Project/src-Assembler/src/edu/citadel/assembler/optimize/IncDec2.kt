@@ -4,7 +4,6 @@ import edu.citadel.assembler.Symbol
 import edu.citadel.assembler.Token
 
 import edu.citadel.assembler.ast.Instruction
-import edu.citadel.assembler.ast.InstructionDEC
 import edu.citadel.assembler.ast.InstructionINC
 import edu.citadel.assembler.ast.InstructionOneArg
 
@@ -12,7 +11,7 @@ import edu.citadel.assembler.ast.InstructionOneArg
  * Replaces addition of 1 to a variable with increment and subtraction
  * of 1 from a variable with decrement.  Basically, this class looks for
  * patterns of the form "LDCINT 1, LDLADDR x, LOADW, ADD" and replaces it
- * with "LDLADDR x, LOADW, INC", and similarly for SUB.
+ * with "LDLADDR x, LOADW, INC".
  */
 class IncDec2 : Optimization
   {
@@ -50,14 +49,6 @@ class IncDec2 : Optimization
                 val labels   = instruction3.labels
                 val incInst  = InstructionINC(labels, incToken)
                 instructions[instNum + 3] = incInst
-              }
-            else if (symbol3 == Symbol.SUB)
-              {
-                // replace SUB with DEC
-                val decToken = Token(Symbol.DEC)
-                val labels   = instruction3.labels
-                val decInst  = InstructionDEC(labels, decToken)
-                instructions[instNum + 3] = decInst
               }
             else
                 return
